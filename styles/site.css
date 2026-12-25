@@ -1,0 +1,9 @@
+body{font-family:var(--inter),system-ui,sans-serif}
+/* The visible height on phones, so Safari's toolbar doesn't cover the bottom */
+.stage,.view{height:100dvh}
+.fig{height:auto}
+.photo{object-fit:cover}
+.lost{padding:120px 0}.lost h1{color:#000;font-weight:500;padding-bottom:8px}.lost a{color:#000;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.tilt:focus{outline:none}
+/* The section blur is animated in JavaScript, so the reduced motion rule in base.css misses it */
+@media(prefers-reduced-motion:reduce){section[data-t]>div{opacity:1!important;filter:none!important}}

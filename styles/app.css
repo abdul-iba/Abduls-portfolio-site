@@ -1,0 +1,55 @@
+/* The few Tailwind utilities the 23rd.dev components use */
+.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.fixed{position:fixed}.isolate{isolation:isolate}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.overflow-hidden{overflow:hidden}.z-20{z-index:20}.z-50{z-index:50}.size-full{width:100%;height:100%}.invisible{visibility:hidden}.bg-background{background:var(--background,#fff)}
+
+body{font-family:"Inter Variable",Inter,system-ui,sans-serif;overflow:hidden}
+.stage{height:100vh;width:100vw}
+.view{position:relative;height:100vh;width:100vw;background:#fff;overflow:hidden}
+.scroller{height:100%;overflow-y:auto}
+.page{background:#fff;position:relative}
+/* The nav and blur sit above the wave */
+.edge,.navbar{position:absolute}.edge{z-index:1}
+.navbar{inset:0 0 auto;z-index:2;pointer-events:none}
+.about{position:relative;color:#ffffffa6}
+.about .card{width:min(440px,calc(100vw - 32px));transform:none!important;box-shadow:none;border-radius:0;max-height:none}
+dialog .shell{border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #0000001a,0 30px 60px -24px #00000059;background:#1C1D1F}
+dialog[open] .shell{animation:in .35s var(--out)}
+
+/* No container: full width, light, and gone before the text starts */
+.sky{position:relative;height:220px;margin-bottom:-48px;mask-image:linear-gradient(rgb(0 0 0 / 1.000) 58.0%,rgb(0 0 0 / 0.957) 63.0%,rgb(0 0 0 / 0.844) 68.0%,rgb(0 0 0 / 0.684) 73.0%,rgb(0 0 0 / 0.500) 78.0%,rgb(0 0 0 / 0.316) 83.0%,rgb(0 0 0 / 0.156) 88.0%,rgb(0 0 0 / 0.043) 93.0%,rgb(0 0 0 / 0.000) 98.0%)}
+.bleed{--h:0px;mask-image:linear-gradient(to top,rgb(0 0 0 / 1.000) calc(var(--h) * 0.500),rgb(0 0 0 / 0.957) calc(var(--h) * 0.570),rgb(0 0 0 / 0.844) calc(var(--h) * 0.640),rgb(0 0 0 / 0.684) calc(var(--h) * 0.710),rgb(0 0 0 / 0.500) calc(var(--h) * 0.780),rgb(0 0 0 / 0.316) calc(var(--h) * 0.850),rgb(0 0 0 / 0.156) calc(var(--h) * 0.920),rgb(0 0 0 / 0.043) calc(var(--h) * 0.990),rgb(0 0 0 / 0.000) calc(var(--h) * 1.060))}
+.acts{display:flex;gap:12px;margin-top:28px}.acts>*{flex:1}
+.act{display:flex;align-items:center;justify-content:center;width:100%;height:44px;border-radius:22px;background:#2a2b2e;color:#fff;font-size:14px;font-weight:500;text-align:center;transition:background .2s}.act:hover{background:#333539}
+/* Copied: the wave's own colors cross the button once, and stay on its edge for as long as it says Copied */
+.act{position:relative;isolation:isolate;--wave:#7EC4FF,#9AA0FF,#B428E6,#EB64A0,#FFB07A,#FFC915}
+@property --turn{syntax:'<angle>';inherits:false;initial-value:0deg}
+.hue{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none}
+.hue::before,.hue::after{content:'';position:absolute;inset:0;border-radius:inherit}
+.hue::before{background:linear-gradient(100deg,#7EC4FF00 34%,#7EC4FF 42%,#9AA0FF 47%,#B428E6 52%,#EB64A0 58%,#EB64A000 66%) 100% 0/300% 100% no-repeat;opacity:.3;mix-blend-mode:plus-lighter;animation:hue-cross 1.1s cubic-bezier(.35,.2,.5,.95) both}
+.hue::after{padding:1.5px;background:conic-gradient(from var(--turn),var(--wave),#7EC4FF);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:hue-edge 2.2s linear both}
+@keyframes hue-cross{to{background-position:0 0}}
+@keyframes hue-edge{0%{opacity:0;--turn:200deg}14%,68%{opacity:.9}100%{opacity:0;--turn:420deg}}
+@media(prefers-reduced-motion:reduce){.hue::before{display:none}.hue::after{animation:none;opacity:.9}}
+
+.exp{display:flex;align-items:center;justify-content:space-between;height:32px;margin:22px 0 6px}.card .exp h3{padding:0}
+.cv{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;color:#ffffffa6;transition:color .2s}.cv:hover{color:#fff}
+.cv.pill{height:32px;padding:0 14px 0 10px;border-radius:16px;background:#2a2b2e;color:#fff;gap:6px}.cv.pill .i{width:18px;height:18px}
+
+/* Card opens into the case study */
+.stage{position:relative;overflow:hidden}.stage>.view{position:absolute;inset:0}
+.chrome{position:absolute;inset:0;z-index:5;pointer-events:none}
+.view.over{background:none;z-index:2}.view.gone{visibility:hidden}.view.over[inert]{pointer-events:none}
+.study .hero{position:relative;z-index:1;border-radius:0}
+.lift{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;border-radius:14px;background:#f2f2f2;outline:1px solid #0000;outline-offset:-1px}
+.lift img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:top}
+
+.sky{touch-action:pan-y}
+
+dialog::backdrop{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.view>.scroller{position:relative}
+.rail{position:absolute;pointer-events:auto}
+.sky.fade{filter:none!important}
+.tilt{--x:0;--y:0;transform:rotateX(calc(var(--y)*-3deg)) rotateY(calc(var(--x)*3deg));transition:transform .35s var(--out)}
+@media(prefers-reduced-motion:reduce){.tilt{transform:none}}
+/* Short screens: the whole card scrolls, so the wave still captures it in one piece */
+@media(max-height:830px){.tilt{max-height:100dvh;overflow:auto;scrollbar-width:none;padding:16px 0}}
+@media(max-width:600px){.about .card{padding:24px;line-height:22px}.about .card h3{padding-top:20px}.exp{margin-top:14px}.about .exp h3{padding:0}.job{padding:9px 0}.acts{margin-top:20px}}

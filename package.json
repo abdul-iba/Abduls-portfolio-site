@@ -1,0 +1,33 @@
+{
+  "name": "designbyabdul",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/patch-libraries.mjs && next dev",
+    "build": "node scripts/patch-libraries.mjs && next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@animate-ui/react": "2.5.2",
+    "@fontsource-variable/inter": "5.3.2",
+    "@mdx-js/loader": "3.1.1",
+    "@mdx-js/react": "3.1.1",
+    "@next/mdx": "16.5.3",
+    "@vercel/analytics": "2.0.1",
+    "distortion-waves": "0.1.0",
+    "metal-fx": "2.0.11",
+    "motion": "15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.3.2",
+    "@types/mdx": "2.0.14",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}
