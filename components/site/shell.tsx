@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { flushSync } from 'react-dom'
 import { usePathname } from 'next/navigation'
 import { DistortionWave, type DistortionWaveHandle } from 'distortion-waves'
-import { MetalFx } from 'metal-fx'
 import { StretchyFooter } from '@/components/stretchy-footer'
 import { Calligraph } from '@/components/calligraph'
 import { HeaderScene } from '@/components/header-scene'
@@ -12,7 +11,7 @@ import { site } from '@/content/site'
 import { studies } from '@/content/studies'
 import { openCard, closeCard, nextPage } from './open-card'
 import { Rail, Study, useSections } from './study'
-import { canTilt, stillMetal } from './metal'
+import { Branch, type Lean } from './branch'
 import { useWordHover, useTilt } from './hover'
 import { WordIcons } from './words'
 import { WAVE, WAVE_SECONDS } from './wave'
@@ -27,7 +26,13 @@ const Edge = ({ side, on }: { side: 'top' | 'bottom'; on: number }) => {
     {[[0.75, 0, 0.5], [2, 0.1, 0.7], [5, 0.22, 0.88], [12, 0.36, 1]].map(([px, a, b], n) => <i key={n} style={{ maskImage: fade(d, a, b, '0 0 0'), WebkitBackdropFilter: `blur(${px}px)${n == 3 ? ' saturate(1.9) brightness(1.08)' : ''}`, backdropFilter: `blur(${px}px)${n == 3 ? ' saturate(1.9) brightness(1.08)' : ''}` }} />)}
     <i style={{ background: fade(d, 0.05, 1, '255 255 255', 0.72) }} /></div>
 }
-const DOC = <svg className="i" viewBox="0 0 20 20" aria-hidden><path d="M11.5 3.5H6A1.5 1.5 0 0 0 4.500 5v10A1.500 1.500 0 0 0 6 16.500h8a1.500 1.500 0 0 0 1.500-1.500v-4.500M11.500 3.500l4 4h-4zM7.500 12.500h5" /></svg>
+const Icon = ({ d }: { d: string }) => <svg className="i" viewBox="0 0 20 20" aria-hidden><path d={d} /></svg>
+const JOBS = [['Goji Labs', '2025 - Present'], ['MyStory', '2024'], ['Freelance', '2023 - 2024']]
+const LINKS = [
+  ['LinkedIn', site.linkedin, 'M12.5 3.5H5A1.5 1.5 0 0 0 3.5 5v10A1.5 1.5 0 0 0 5 16.5h10a1.5 1.5 0 0 0 1.5-1.5V7.5M7 9.5v4M7 6.7v.01M10 13.5v-4M10 11.5c0-1.2.8-2 1.8-2s1.7.7 1.7 1.9v2.1'],
+  ['GitHub', site.github, 'M7.5 17.8v-1.8c-2.4.5-3-1.3-3.5-1.7M12.5 17.8v-2.6c0-.8-.1-1.2-.5-1.6 2-.2 4-1 4-4.3 0-1-.3-1.7-.9-2.4.1-.3.4-1.2-.1-2.4 0 0-.8-.2-2.5.9a8.6 8.6 0 0 0-5 0C5.8 3.3 5 3.5 5 3.5c-.5 1.2-.2 2.1-.1 2.4C4.3 6.6 4 7.3 4 8.3c0 3.3 2 4.1 4 4.3'],
+  ['X', site.x, 'M4 4h3.2L16 16h-3.2zM15.5 4l-4 4.5M8.5 11.5l-4 4.5'],
+]
 // The colors of the About card's wave
 const COLUMNS = ['#FFC915', '#FFB07A', '#EB64A0', '#B428E6', '#9AA0FF', '#7EC4FF', '#7FD9EE']
 
@@ -84,7 +89,7 @@ export function Shell() {
     const c = (e.target as HTMLElement).closest('.case'); if (e.pointerType != 'mouse') return; if (!c || c.contains(e.relatedTarget as Node)) return
     document.body.classList.toggle('peek', on); c.classList.toggle('has', on)
   }
-  const wave = (source: HTMLElement) => { tilt.rest(WAVE_SECONDS * 1000); aboutWave.current?.play({ source }) }
+  const wave = (source: HTMLElement) => { tilt.rest(WAVE_SECONDS * 1000); tell(); aboutWave.current?.play({ source }) }
   const copy = (e: React.MouseEvent<HTMLButtonElement>) => {
     const fallback = () => { const a = document.createElement('textarea'); a.value = site.email; dlg.current!.append(a); a.select(); document.execCommand('copy'); a.remove() }
     navigator.clipboard?.writeText(site.email).catch(fallback) ?? fallback()
@@ -105,11 +110,16 @@ export function Shell() {
   // /about is Home with the card already open
   useEffect(() => { if (location.pathname == '/about' && !dlg.current!.open) about() }, [])
   const closed = () => { if (location.pathname == '/about') { history.replaceState(null, '', '/'); titleFor('') } }
-  // The metal follows the mouse, so it only moves where there is one
-  const [tilts, setTilts] = useState<boolean>()
-  useEffect(() => { stillMetal(); setTilts(canTilt()) }, [])
-  // The metal is drawn in the browser, so the page arrives with the plain button
-  const resume = <a className="cv pill" href={site.resume} {...out}>{DOC}Resume</a>
+  // Wakes the branch, which then watches the card's own angle until it settles
+  const lean = useRef<Lean>(null), tell = () => lean.current?.()
+  // Every frame the card moves, the name and the edges get the same light as the branch
+  const turn = (at: number, lit: number) => { const c = tilt.ref.current!.querySelector<HTMLElement>('.card')!.style; c.setProperty('--at', at.toFixed(4)); c.setProperty('--lit', lit.toFixed(3)) }
+  // Where each edge sits on the card, so they all catch the same beam
+  useEffect(() => {
+    const card = tilt.ref.current!.querySelector<HTMLElement>('.card')!
+    const place = () => { card.style.setProperty('--cw', card.offsetWidth + 'px'); card.querySelectorAll<HTMLElement>('.glint,.glint-line,.glint-text').forEach(e => { let l = 0, t = 0; for (let n: HTMLElement | null = e; n && n != card; n = n.offsetParent as HTMLElement | null) { l += n.offsetLeft; t += n.offsetTop } e.style.setProperty('--l', l + 'px'); e.style.setProperty('--t', t + (e.matches('.glint-line') ? 0 : e.offsetHeight / 2) - card.offsetHeight / 2 + 'px') }) }
+    const ro = new ResizeObserver(place); ro.observe(card); return () => ro.disconnect()
+  }, [])
   const homeBar = !open && s.y > 230
 
   return <>
@@ -136,34 +146,21 @@ export function Shell() {
       </div>
     </div>
 
-    <dialog ref={dlg} aria-label="About" onClose={closed} onClick={e => (e.target == dlg.current || e.target == tilt.ref.current) && dlg.current?.close()} onPointerMove={tilt.move} onPointerLeave={() => tilt.rest(0)}>
+    <dialog ref={dlg} aria-label="About" onClose={closed} onClick={e => (e.target == dlg.current || e.target == tilt.ref.current) && dlg.current?.close()} onPointerMove={e => { tilt.move(e); tell() }} onPointerLeave={() => { tilt.rest(0); tell() }}>
       <div className="tilt" ref={tilt.ref} tabIndex={-1}>
       {/* `live` off: one picture of the card for each wave. It took a new one every few frames, which made the button stutter */}
       <DistortionWave ref={aboutWave} className="shell" type="vertical" waveStyle={WAVE} live={false}>
-        <div className="about"><div className="card">
-          <button className="x" aria-label="Close" onClick={() => dlg.current?.close()}><svg className="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5l-3.5 3.5M8.500 11.500L5 15" /></svg></button>
-          <div>
-            <div className="who"><Photo /><div><b>Abdul Ibrahim</b>Product Designer</div></div>
-            <h3>About</h3>
-            <p>I'm a product designer in Toronto working with startups and early-stage teams. I lead design end to end, from product strategy and early flows to high-fidelity UI and design systems, with a focus on the interaction details that make a product feel intentional.</p>
-            <p>A foundation in business shapes how I weigh decisions and tie design back to product outcomes. Outside of work, I love following Formula 1 and playing sports.</p>
-          </div>
-          <div className="exp"><h3>Experience</h3>
-            {tilts === undefined ? resume : <MetalFx preset="chromatic" strength={1} theme="dark" paused={!tilts} disableGlow>{resume}</MetalFx>}
-          </div>
-          <div>
-            <div className="job"><div><b>Goji Labs</b>2025 - Present</div>Product Designer</div>
-            <div className="job"><div><b>MyStory</b>2024</div>Product Designer</div>
-            <div className="job"><div><b>Freelance</b>2023 - 2024</div>Product Designer</div>
-            <h3>You can find me</h3>
-            <div className="find">
-              <a href={site.linkedin} {...out}><svg className="i" viewBox="0 0 20 20" aria-hidden><path d="M12.5 3.5H5A1.5 1.5 0 0 0 3.5 5v10A1.5 1.5 0 0 0 5 16.5h10a1.5 1.5 0 0 0 1.5-1.5V7.5M7 9.5v4M7 6.7v.01M10 13.5v-4M10 11.5c0-1.2.8-2 1.8-2s1.7.7 1.7 1.9v2.1"/></svg>LinkedIn</a>
-              <a href={site.github} {...out}><svg className="i" viewBox="0 0 20 20" aria-hidden><path transform="translate(0 .8)" d="M7.5 17v-1.8c-2.4.5-3-1.3-3.5-1.700M12.500 17v-2.600c0-.8-.1-1.200-.5-1.600 2-.2 4-1 4-4.300 0-1-.3-1.700-.9-2.400.1-.3.4-1.200-.1-2.400 0 0-.8-.2-2.500.9a8.600 8.600 0 0 0-5 0C5.800 2.500 5 2.700 5 2.700c-.5 1.200-.2 2.100-.1 2.400C4.300 5.800 4 6.500 4 7.500c0 3.300 2 4.100 4 4.300"/></svg>GitHub</a>
-              <a href={site.x} {...out}><svg className="i" viewBox="0 0 20 20" aria-hidden><path d="M4 4h3.2L16 16h-3.2zM15.5 4l-4 4.5M8.5 11.5l-4 4.5"/></svg>X</a>
-            </div>
-          </div>
+        <div className="about"><div className="card" data-copied={copied > 0 || undefined}>
+          <Branch card={tilt.ref} lean={lean} onTurn={turn} />
+          <button className="x" aria-label="Close" onClick={() => dlg.current?.close()}><Icon d="M5 5l10 10M15 5l-3.5 3.5M8.5 11.5L5 15" /></button>
+          <div className="who"><Photo /><div><b className="glint-text">{site.name}</b>Product Designer</div></div>
+          <p>I'm a product designer in Toronto working with startups and early-stage teams. I lead design end to end, from product strategy and early flows to high-fidelity UI and design systems, with a focus on the interaction details that make a product feel intentional.</p>
+          <p>A foundation in business shapes how I weigh decisions and tie design back to product outcomes. Outside of work, I love following Formula 1 and playing sports.</p>
+          <div className="exp"><h3>Experience</h3><a className="cv pill glint" href={site.resume} {...out}><Icon d="M11.5 3.5H6A1.5 1.5 0 0 0 4.5 5v10A1.5 1.5 0 0 0 6 16.5h8a1.5 1.5 0 0 0 1.5-1.5v-4.5M11.5 3.5l4 4h-4zM7.5 12.5h5" />Resume</a></div>
+          {JOBS.map(([name, when]) => <div className="work-row glint-line" key={name}><b>{name}</b><span>Product Designer</span><span>{when}</span></div>)}
           <div className="acts">
-            <button className="act" aria-label={copied ? 'Copied' : 'Copy email'} onClick={copy}>{copied > 0 && <i className="hue" key={copied} />}<Calligraph>{copied ? 'Copied' : 'Copy email'}</Calligraph></button>
+            <button className="act glint" aria-label={copied ? 'Copied' : 'Copy email'} onClick={copy}>{copied > 0 && <i className="hue" key={copied} />}<Calligraph>{copied ? 'Copied' : 'Copy email'}</Calligraph></button>
+            {LINKS.map(([name, href, d]) => <a className="round glint" key={name} href={href} aria-label={name} {...out}><Icon d={d} /></a>)}
           </div>
         </div></div>
       </DistortionWave>

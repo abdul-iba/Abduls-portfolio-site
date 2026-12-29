@@ -37,3 +37,16 @@ body{font-family:var(--inter),system-ui,sans-serif}
 .study section{padding-top:80px}
 .study .facts{padding-bottom:0}
 .study .fig{margin:40px 0 0}.study .fig+.fig{margin-top:24px}
+
+/* The About card */
+.about .card{position:relative;isolation:isolate;padding:32px;color:#ffffffb8;line-height:24px}
+.branch{position:absolute;z-index:-1;top:14px;right:0;width:199.5px;height:144px;image-rendering:pixelated;pointer-events:none}
+.card .who{display:block;padding:0 0 24px}.card .who>i{display:block;margin-bottom:28px}
+.card .who b.glint-text{width:max-content;color:transparent;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.02em;padding-bottom:4px;filter:drop-shadow(0 1px 0 #ffffff2e) drop-shadow(0 -1px 0 #000)}
+.card p+p{padding-top:12px}.card .exp{margin:24px 0 6px}
+.work-row{display:flex;align-items:center;height:43px;line-height:18px;white-space:nowrap}.work-row b{width:96px;color:#fff;font-weight:500}.work-row>span:last-child{margin-left:auto}
+.card .acts{margin-top:20px;gap:8px}
+.card .round{flex:none;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:#2a2b2e;color:#fff;transition:background .2s}.card .round:hover{background:#333539}
+/* The Copy email ring takes over while it plays */
+.act::after{transition:opacity .3s}.card[data-copied] .act::after{opacity:0}
+@media(max-width:600px){.about .card{padding:24px}.branch{top:11px;width:153px;height:110px;image-rendering:auto}.work-row{font-size:13px}.work-row b{width:76px}}

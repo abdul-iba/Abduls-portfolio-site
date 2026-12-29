@@ -1,5 +1,5 @@
-// Runs before `npm run dev` and `npm run build`. Two libraries need small changes to behave the way the site is designed.
-// It stops there if a library has changed, so an update can't quietly undo them.
+// Runs before `npm run dev` and `npm run build`. One library needs small changes to behave the way the site is designed.
+// It stops there if the library has changed, so an update can't quietly undo them.
 import { readFileSync, writeFileSync } from 'node:fs'
 
 // distortion-waves always runs its wave off the far edge. This adds two style numbers: `reach`, how far up
@@ -20,8 +20,6 @@ const PATCHES = {
     ['Math.max(e.blur, H)', 'e.blur'],
     ['r.uniform1f(m.loc("uScale"), y)', REACH.replaceAll('h.loc', 'm.loc') + 'r.uniform1f(m.loc("uScale"), y)'],
   ],
-  // metal-fx redraws about 15 times a second. The ring follows the card's tilt, so let it keep up with the screen.
-  'metal-fx': [['const qa = 66,', 'const qa = 8,']],
 }
 
 const MARK = '/* patched for designbyabdul */\n'

@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useRef, type PointerEvent as P, type RefObject } from 'react'
-import { tiltMetal } from './metal'
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches
 
 /* Words in the intro: each one swaps the cursor for its icon, which leans the way the mouse is moving */
@@ -36,7 +35,7 @@ const REACH = 0.5
 /* About card leans a little toward the cursor, and lies flat while the wave runs */
 export function useTilt() {
   const ref = useRef<HTMLDivElement>(null), until = useRef(0)
-  const set = (x: number, y: number, o: number) => { tiltMetal(x, y); [ref.current, ref.current?.querySelector<HTMLElement>('.card')].forEach(e => { e?.style.setProperty('--x', x.toFixed(3)); e?.style.setProperty('--y', y.toFixed(3)); e?.style.setProperty('--o', String(o)) }) }
+  const set = (x: number, y: number, o: number) => [ref.current, ref.current?.querySelector<HTMLElement>('.card')].forEach(e => { e?.style.setProperty('--x', x.toFixed(3)); e?.style.setProperty('--y', y.toFixed(3)); e?.style.setProperty('--o', String(o)) })
   return {
     ref,
     move: (e: P) => { if (e.pointerType != 'mouse' || performance.now() < until.current) return; const b = ref.current!.getBoundingClientRect(); set(REACH * Math.max(-1, Math.min(1, ((e.clientX - b.left) / b.width) * 2 - 1)), REACH * Math.max(-1, Math.min(1, ((e.clientY - b.top) / b.height) * 2 - 1)), 1) },
