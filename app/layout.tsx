@@ -5,6 +5,7 @@ import { site } from '@/content/site'
 import '@/styles/base.css'
 import '@/styles/app.css'
 import '@/styles/site.css'
+import '@/styles/glint.css'
 
 const inter = localFont({ src: '../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', weight: '100 900', variable: '--inter' })
 
