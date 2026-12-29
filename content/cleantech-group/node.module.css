@@ -1,0 +1,7 @@
+.node{position:absolute;padding:4px;border-radius:12px;background:#dce3e1;font-size:14px}
+.photo{background:url(./field.jpg) center/cover}
+.node>div{height:100%;display:flex;align-items:center;gap:10px;padding-left:11px;border-radius:8px;background:#fff}
+.node b,.node small{display:block;width:max-content;border-radius:2px;white-space:nowrap}
+.node b{min-height:18px;line-height:18px;font-weight:500;color:#000}
+.node small{min-height:16px;font-size:12px;line-height:16px;color:#0009}
+.node span{width:34px;height:34px;display:grid;place-items:center;border-radius:5px;background:#ffe9e1}
