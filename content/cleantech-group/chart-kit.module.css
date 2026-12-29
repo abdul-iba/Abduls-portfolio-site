@@ -1,0 +1,18 @@
+.frame{container-type:inline-size;overflow:hidden;border:1px solid #00000012;border-radius:14px;background:#f6f6f5;font-size:14px;line-height:20px;color:#0009}
+.frame figcaption{display:flex;align-items:center;min-height:70px;padding:15px 20px;border-top:1px solid #00000012}
+.kit{position:relative;height:328px;overflow:hidden;background:#eaf0ef;user-select:none}
+.tray{position:absolute;left:0;top:0;width:200px;height:328px;border-right:1px solid #00000012;background:#fff}
+.tray>*{position:absolute;left:20px}
+.tray h4{top:16px;font:inherit;font-weight:500;color:#000}
+.tray span{top:196px;width:76px;height:28px;display:grid;place-items:center;border-radius:14px;background:#f15f2a;color:#000;font-size:12px;font-weight:500}
+.tray span+span{left:104px;background:#1c7669;color:#fff}
+.tray svg{top:244px}
+.lines{position:absolute;inset:0;width:100%;height:100%}
+.select{position:absolute;border:1px solid #000;background:#0000000a;opacity:0}
+.cursor{position:absolute;z-index:3;left:0;top:0;width:20px;height:22px;opacity:0;filter:drop-shadow(0 1px 1.5px #00000040);transform-origin:2px 2px}
+@container (max-width:637px){
+ .kit{height:414px}
+ .tray{width:100%;height:122px;border-right:0;border-bottom:1px solid #00000012}
+ .tray h4{left:16px;top:14px}
+ .tray span,.tray svg{display:none}
+}

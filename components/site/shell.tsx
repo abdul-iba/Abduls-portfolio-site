@@ -54,7 +54,8 @@ export function Shell() {
   useEffect(read, [read, page])
 
   // Focus goes to the card itself. Left alone, Safari puts a blue ring on the close button
-  const about = () => { dlg.current?.showModal(); tilt.ref.current?.focus({ preventScroll: true }) }
+  // The wave is made ready while the card opens, so the first click on Copy email doesn't wait for it
+  const about = () => { dlg.current?.showModal(); tilt.ref.current?.focus({ preventScroll: true }); setTimeout(() => dlg.current?.open && aboutWave.current?.prepare(), 400) }
   const go = (e: React.MouseEvent) => {
     const t = e.target as HTMLElement
     if (t.closest('[data-about]')) return about()
@@ -137,7 +138,8 @@ export function Shell() {
 
     <dialog ref={dlg} aria-label="About" onClose={closed} onClick={e => (e.target == dlg.current || e.target == tilt.ref.current) && dlg.current?.close()} onPointerMove={tilt.move} onPointerLeave={() => tilt.rest(0)}>
       <div className="tilt" ref={tilt.ref} tabIndex={-1}>
-      <DistortionWave ref={aboutWave} className="shell" type="vertical" waveStyle={WAVE}>
+      {/* `live` off: one picture of the card for each wave. It took a new one every few frames, which made the button stutter */}
+      <DistortionWave ref={aboutWave} className="shell" type="vertical" waveStyle={WAVE} live={false}>
         <div className="about"><div className="card">
           <button className="x" aria-label="Close" onClick={() => dlg.current?.close()}><svg className="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5l-3.5 3.5M8.500 11.500L5 15" /></svg></button>
           <div>

@@ -1,0 +1,1 @@
+export const Cursor = ({ part, className }: { part: string; className: string }) => <svg data-part={part} className={className} viewBox="0 0 20 22" aria-hidden><path d="M2 2v14.200l3.700-3.300 2.400 5.600 2.700-1.200-2.400-5.400H13.400z" fill="#000" stroke="#fff" strokeWidth="1.400" strokeLinejoin="round" /></svg>

@@ -1,8 +1,7 @@
 import { memo } from 'react'
-import Image from 'next/image'
 import { studies } from '@/content/studies'
 import { site } from '@/content/site'
-import { SIZES } from './study'
+import { Shot } from './study'
 import { Footer } from './footer'
 
 export const Photo = () => site.photo ? <i className="photo" style={{ backgroundImage: `url(${site.photo})`, backgroundSize: 'cover', backgroundPosition: 'center' }} /> : <i />
@@ -21,7 +20,7 @@ export const Home = memo(function Home() {
     <button className="more fade" data-about><span className="mini"><i /><i /><i /><i /></span>More about me</button>
     <div className="work"><h2 className="fade">Work</h2>
       {Object.entries(studies).map(([slug, s]) => <a key={slug} className="case fade" href={'/' + slug}>
-        <div className="tile"><Image src={s.hero} alt="" sizes={SIZES} quality={85} loading="eager" /></div>
+        <div className="tile"><Shot study={s} alt="" /></div>
         <div className="cap"><span><b>{s.name}</b>{s.line}</span><svg className="i" viewBox="0 0 20 20" aria-hidden><path d="M4 10h11.5M11 5l5 5-5 5" /></svg></div>
       </a>)}
     </div>

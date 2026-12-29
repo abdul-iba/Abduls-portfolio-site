@@ -1,11 +1,13 @@
 'use client'
 import { createContext, memo, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
-import Image, { type StaticImageData } from 'next/image'
+import Image from 'next/image'
 import { useMotionValue, type MotionValue } from 'motion/react'
 import { Blur } from '@animate-ui/react/primitives/effects/blur'
 import { Calligraph } from '@/components/calligraph'
 import type { StudyInfo } from '@/content/studies'
 import { Footer } from './footer'
+import { SIZES } from './sizes'
+
 /* One line, a little below the middle of the screen. When a section reaches it,
    its text comes into focus, a color passes once through its heading and the tracker's title changes. */
 const LINE = 0.55, HEIGHT = 260
@@ -64,13 +66,16 @@ export function Section({ name, first, children }: { name: string; first?: boole
   </section>
 }
 
-export const Figure = ({ src, alt }: { src: StaticImageData; alt: string }) => <Image className="fig" src={src} alt={alt} sizes={SIZES} quality={85} />
-// The work card and the hero ask for the same file, so the picture never reloads as the card opens
-export const SIZES = '(max-width: 680px) 100vw, 640px'
+/* The site in a browser window, over a blurred photo. The work card and the case study's hero are both this,
+   at the same size, so opening a card only has to move it */
+export const Shot = ({ study, alt }: { study: StudyInfo; alt: string }) => <>
+  <Image className="backdrop" src={study.backdrop} alt="" sizes={SIZES} quality={85} loading="eager" />
+  <div className="window"><div className="browser" aria-hidden><span /><i>{study.address}</i></div><study.Screen alt={alt} /></div>
+</>
 
 export const Study = memo(function Study({ study, names, active }: { study: StudyInfo; names: string[]; active: number }) {
   return <main className="col study">
-    <div className="hero"><div className="lift"><Image src={study.hero} alt={study.heroAlt} sizes={SIZES} quality={85} loading="eager" /></div></div>
+    <div className="hero"><div className="lift"><Shot study={study} alt={study.heroAlt} /></div></div>
     <header><p>{study.name}</p><h1>{study.claim}</h1></header>
     <div className="facts">{study.facts.map(([k, v]) => <div key={k}><b>{k}</b>{v}</div>)}</div>
     <Now value={{ names, active }}><study.Body /></Now>

@@ -1,22 +1,17 @@
-import { Figure, Section } from '@/components/site/study'
-import final from './final.jpg'
-import users from './users.jpg'
-import nav from './nav.jpg'
-import old from './old.jpg'
-import dirs from './dirs.jpg'
-import chart from './chart.jpg'
-
-<Figure src={final} alt="Final site pages" />
+import { Section } from '@/components/site/study'
+import { ChartKit, Directions, FinalPages, Menu, Navigation, NewPage, OldHome, PageOrder, UserGroups } from './figures'
 
 <Section name="Overview" first>
 
-### Give five user groups a clear path and understanding to the right offer for them.
+### Give six user groups a clear path and understanding to the right offer for them.
 
-A research and advisory firm covering the cleantech sector. Its clients are corporates, investors, governments and foundations, deciding who to partner with, where to invest and what to fund.
+A research and advisory firm covering the cleantech sector. Its clients are corporates, investors, financial services, governments and foundations, deciding who to partner with, where to invest and what to fund.
 
 ### Nothing told a visitor the site was for them.
 
-No cues for different user types, six calls to action in one viewport, audience pages that all looked alike. And nothing could be changed without engineering.
+No cues for different user types, eight calls to action in one viewport, audience pages that all looked alike. And nothing could be changed without engineering.
+
+<OldHome />
 
 </Section>
 
@@ -24,15 +19,17 @@ No cues for different user types, six calls to action in one viewport, audience 
 
 ### The site had to attract two distinct types of user groups while maintaining focus.
 
-Innovators are the supply. Corporates, investors, governments and foundations are the demand looking for them. The old site treated both identically.
+Innovators are the supply. Corporates, investors, financial services, governments and foundations are the demand looking for them. The old site treated both identically.
 
-<Figure src={users} alt="User groups" />
+<UserGroups />
 
 ### A busier navigation was the cheaper risk.
 
 One nav with two labelled paths felt busier, but nothing gets duplicated and nobody gets stranded. We chose it due to concern with putting a whole audience behind a control they may miss.
 
-<Figure src={nav} alt="Navigation" />
+<Navigation />
+
+<Menu />
 
 </Section>
 
@@ -42,11 +39,13 @@ One nav with two labelled paths felt busier, but nothing gets duplicated and nob
 
 The only closing action was a contact form.
 
-<Figure src={old} alt="Old site pages" />
+<PageOrder />
 
 ### What a visitor is trying to resolve turns out to be a sequence.
 
 Is this for me? Do you understand my situation? What do I actually get? Why you, and what do I do now? I rebuilt the pages against that order, opening with a hero that names the audience and closing with an action built for them.
+
+<NewPage />
 
 </Section>
 
@@ -56,7 +55,7 @@ Is this for me? Do you understand my situation? What do I actually get? Why you,
 
 All the proposed visual directions kept all the user groups in mind. We also wanted to ensure that the visual language could hold when their team continues to update their site, and marketing materials.
 
-<Figure src={dirs} alt="Two visual directions" />
+<Directions />
 
 </Section>
 
@@ -66,7 +65,7 @@ All the proposed visual directions kept all the user groups in mind. We also wan
 
 A self-serve charting route and a branded flowchart kit with prebuilt connectors, since anything needing the pen tool would have gone unused.
 
-<Figure src={chart} alt="Chart example" />
+<ChartKit />
 
 </Section>
 
@@ -76,6 +75,6 @@ A self-serve charting route and a branded flowchart kit with prebuilt connectors
 
 The site now carries event pages for the 2026 Europe forum and the 2027 North America forum. Neither existed at handover.
 
-<Figure src={final} alt="Final site" />
+<FinalPages />
 
 </Section>

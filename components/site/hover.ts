@@ -31,13 +31,15 @@ export function useWordHover(cursor: RefObject<HTMLElement | null>, show: (word:
   }
 }
 
-/* About card leans a few degrees toward the cursor, and lies flat while the wave runs */
+// How much of the full lean the mouse can reach
+const REACH = 0.5
+/* About card leans a little toward the cursor, and lies flat while the wave runs */
 export function useTilt() {
   const ref = useRef<HTMLDivElement>(null), until = useRef(0)
   const set = (x: number, y: number, o: number) => { tiltMetal(x, y); [ref.current, ref.current?.querySelector<HTMLElement>('.card')].forEach(e => { e?.style.setProperty('--x', x.toFixed(3)); e?.style.setProperty('--y', y.toFixed(3)); e?.style.setProperty('--o', String(o)) }) }
   return {
     ref,
-    move: (e: P) => { if (e.pointerType != 'mouse' || performance.now() < until.current) return; const b = ref.current!.getBoundingClientRect(); set(Math.max(-1, Math.min(1, ((e.clientX - b.left) / b.width) * 2 - 1)), Math.max(-1, Math.min(1, ((e.clientY - b.top) / b.height) * 2 - 1)), 1) },
+    move: (e: P) => { if (e.pointerType != 'mouse' || performance.now() < until.current) return; const b = ref.current!.getBoundingClientRect(); set(REACH * Math.max(-1, Math.min(1, ((e.clientX - b.left) / b.width) * 2 - 1)), REACH * Math.max(-1, Math.min(1, ((e.clientY - b.top) / b.height) * 2 - 1)), 1) },
     rest: (ms: number) => { until.current = performance.now() + ms; set(0, 0, 0) },
   }
 }

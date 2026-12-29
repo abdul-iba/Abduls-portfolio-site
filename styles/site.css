@@ -7,3 +7,33 @@ body{font-family:var(--inter),system-ui,sans-serif}
 .tilt:focus{outline:none}
 /* The section blur is animated in JavaScript, so the reduced motion rule in base.css misses it */
 @media(prefers-reduced-motion:reduce){section[data-t]>div{opacity:1!important;filter:none!important}}
+
+/* A site in a browser window over a blurred photo, drawn at 640 by 400 and scaled with its container.
+   The work card and the case study's hero share it, at the same size */
+.tile,.study .hero{height:auto;aspect-ratio:640/400;padding:0}
+.tile{display:block;position:relative;overflow:hidden;border-radius:14px;outline:0}
+.tile,.lift{container-type:inline-size}
+.lift{outline:0}
+.tile .backdrop,.lift .backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0;box-shadow:none;scale:none!important}
+.window{position:absolute;left:3.75%;top:6%;width:92.5%;height:104%;overflow:hidden;border-radius:1.5625cqw;background:#fff;box-shadow:0 3.75cqw 9.375cqw -1.875cqw #00000066;transform-origin:50% 60%;transition:scale .5s var(--out)}
+.tile .window img,.lift .window img{position:static;width:100%;height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none;scale:none!important}
+.browser{position:relative;height:4.013cqw;background:#fff}
+.browser span{position:absolute;left:1.7cqw;top:calc(50% - 0.4244cqw);width:0.8488cqw;height:0.8488cqw;border-radius:50%;background:#d4d4d4;box-shadow:1.464cqw 0 #d4d4d4,2.927cqw 0 #d4d4d4}
+.browser i{position:absolute;left:50%;top:50%;translate:-50% -50%;width:33.92cqw;height:2.47cqw;border-radius:0.6965cqw;background:#f2f2f2;color:#000000a6;font-style:normal;font-size:1.156cqw;line-height:2.47cqw;text-align:center}
+@media(hover:hover){.case:hover .window{scale:1.025}}
+
+/* The words under a work card clear from a blur on hover or keyboard focus. Touch screens always show them */
+@media(hover:hover){
+ .case .cap{opacity:0;filter:blur(8px);transition:opacity .35s,filter .45s var(--out)}
+ .case:hover .cap,.case:focus-visible .cap{opacity:1;filter:none}
+}
+
+/* Home's opening: the stars, then the words, slowly fade in from a blur. It runs once, when the site loads */
+@keyframes clear{from{opacity:0;filter:blur(16px)}}
+.sky>*,#home>.id,#home .intro>p,#home>.more{animation:clear 1.4s cubic-bezier(.25,.6,.3,1) backwards}
+#home>.id{animation-delay:.15s}#home .intro>p{animation-delay:.25s}#home .intro>p:nth-child(2){animation-delay:.33s}#home .intro>p:nth-child(3){animation-delay:.41s}#home .intro>p:nth-child(4){animation-delay:.49s}#home>.more{animation-delay:.57s}
+
+/* The gaps in a case study: above each section, from words to a figure, and between two figures */
+.study section{padding-top:80px}
+.study .facts{padding-bottom:0}
+.study .fig{margin:40px 0 0}.study .fig+.fig{margin-top:24px}
