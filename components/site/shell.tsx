@@ -12,6 +12,7 @@ import { studies } from '@/content/studies'
 import { openCard, closeCard, nextPage } from './open-card'
 import { Rail, Study, useSections } from './study'
 import { Branch, type Lean } from './branch'
+import { Roll } from './roll'
 import { useWordHover, useTilt } from './hover'
 import { WordIcons } from './words'
 import { WAVE, WAVE_SECONDS } from './wave'
@@ -27,6 +28,10 @@ const Edge = ({ side, on }: { side: 'top' | 'bottom'; on: number }) => {
     <i style={{ background: fade(d, 0.05, 1, '255 255 255', 0.72) }} /></div>
 }
 const Icon = ({ d }: { d: string }) => <svg className="i" viewBox="0 0 20 20" aria-hidden><path d={d} /></svg>
+const ABOUT = [
+  "I'm a product designer in Toronto working with startups and early-stage teams. I lead design end to end, from product strategy and early flows to high-fidelity UI and design systems, with a focus on the interaction details that make a product feel intentional.",
+  "A foundation in business shapes how I weigh decisions and tie design back to product outcomes. Outside of work, I love following Formula 1 and playing sports.",
+]
 const JOBS = [['Goji Labs', '2025 - Present'], ['MyStory', '2024'], ['Freelance', '2023 - 2024']]
 const LINKS = [
   ['LinkedIn', site.linkedin, 'M12.5 3.5H5A1.5 1.5 0 0 0 3.5 5v10A1.5 1.5 0 0 0 5 16.5h10a1.5 1.5 0 0 0 1.5-1.5V7.5M7 9.5v4M7 6.7v.01M10 13.5v-4M10 11.5c0-1.2.8-2 1.8-2s1.7.7 1.7 1.9v2.1'],
@@ -117,7 +122,7 @@ export function Shell() {
   // Where each edge sits on the card, so they all catch the same beam
   useEffect(() => {
     const card = tilt.ref.current!.querySelector<HTMLElement>('.card')!
-    const place = () => { card.style.setProperty('--cw', card.offsetWidth + 'px'); card.querySelectorAll<HTMLElement>('.glint,.glint-line,.glint-text').forEach(e => { let l = 0, t = 0; for (let n: HTMLElement | null = e; n && n != card; n = n.offsetParent as HTMLElement | null) { l += n.offsetLeft; t += n.offsetTop } e.style.setProperty('--l', l + 'px'); e.style.setProperty('--t', t + (e.matches('.glint-line') ? 0 : e.offsetHeight / 2) - card.offsetHeight / 2 + 'px') }) }
+    const place = () => { card.style.setProperty('--cw', card.offsetWidth + 'px'); card.querySelectorAll<HTMLElement>('.glint,.glint-line,.glint-text').forEach(e => { let l = 0, t = 0; for (let n: HTMLElement | null = e; n && n != card; n = n.offsetParent as HTMLElement | null) { l += n.offsetLeft; t += n.offsetTop - (n.matches('.port') ? n.closest('.roll')!.scrollTop : 0) } e.style.setProperty('--l', l + 'px'); e.style.setProperty('--t', t + (e.matches('.glint-line') ? 0 : e.offsetHeight / 2) - card.offsetHeight / 2 + 'px') }) }
     const ro = new ResizeObserver(place); ro.observe(card); return () => ro.disconnect()
   }, [])
   const homeBar = !open && s.y > 230
@@ -154,10 +159,10 @@ export function Shell() {
           <Branch card={tilt.ref} lean={lean} onTurn={turn} />
           <button className="x" aria-label="Close" onClick={() => dlg.current?.close()}><Icon d="M5 5l10 10M15 5l-3.5 3.5M8.5 11.5L5 15" /></button>
           <div className="who"><Photo /><div><b className="glint-text">{site.name}</b>Product Designer</div></div>
-          <p>I'm a product designer in Toronto working with startups and early-stage teams. I lead design end to end, from product strategy and early flows to high-fidelity UI and design systems, with a focus on the interaction details that make a product feel intentional.</p>
-          <p>A foundation in business shapes how I weigh decisions and tie design back to product outcomes. Outside of work, I love following Formula 1 and playing sports.</p>
-          <div className="exp"><h3>Experience</h3><a className="cv pill glint" href={site.resume} {...out}><Icon d="M11.5 3.5H6A1.5 1.5 0 0 0 4.5 5v10A1.5 1.5 0 0 0 6 16.5h8a1.5 1.5 0 0 0 1.5-1.5v-4.5M11.5 3.5l4 4h-4zM7.5 12.5h5" />Resume</a></div>
-          {JOBS.map(([name, when]) => <div className="work-row glint-line" key={name}><b>{name}</b><span>Product Designer</span><span>{when}</span></div>)}
+          <Roll text={ABOUT}>
+            <div className="exp row"><h3>Experience</h3><a className="cv pill glint" href={site.resume} {...out}><Icon d="M11.5 3.5H6A1.5 1.5 0 0 0 4.5 5v10A1.5 1.5 0 0 0 6 16.5h8a1.5 1.5 0 0 0 1.5-1.5v-4.5M11.5 3.5l4 4h-4zM7.5 12.5h5" />Resume</a></div>
+            {JOBS.map(([name, when]) => <div className="work-row row glint-line" key={name}><b>{name}</b><span>Product Designer</span><span>{when}</span></div>)}
+          </Roll>
           <div className="acts">
             <button className="act glint" aria-label={copied ? 'Copied' : 'Copy email'} onClick={copy}>{copied > 0 && <i className="hue" key={copied} />}<Calligraph>{copied ? 'Copied' : 'Copy email'}</Calligraph></button>
             {LINKS.map(([name, href, d]) => <a className="round glint" key={name} href={href} aria-label={name} {...out}><Icon d={d} /></a>)}
