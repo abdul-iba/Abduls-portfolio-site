@@ -1,9 +1,9 @@
 /* One light for the whole About card: a single diagonal beam in the card's own space. Every piece shows the part of it
    that falls where that piece sits, so together they read as one surface.
-   --at and --lit come from the angle the card is really at, --l and --t say where a piece sits, --cw is the card's width.
+   --at and --lit come from the angle the card is really at, --l and --t say where a piece sits, --roll how far it has scrolled, --cw is the card's width.
    `glint` is a ring for anything with a border radius, `glint-line` a hairline, `glint-text` lettering */
 .glint,.glint-line,.glint-text{
-  --where:calc(var(--cw,440px)*(-1 - .42*var(--at,0)) - var(--l,0px) - var(--t,0px)*.268) 0/calc(var(--cw,440px)*3) 100% no-repeat;
+  --where:calc(var(--cw,440px)*(-1 - .42*var(--at,0)) - var(--l,0px) - (var(--t,0px) + var(--roll,0px))*.268) 0/calc(var(--cw,440px)*3) 100% no-repeat;
   --lamp:rgb(255 255 255/calc(var(--lit,0)*.2));
   --white:linear-gradient(105deg,#fff0 calc(50% - 170px),var(--lamp) 50%,#fff0 calc(50% + 170px)) var(--where)}
 .glint,.glint-line{position:relative}

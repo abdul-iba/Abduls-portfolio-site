@@ -50,3 +50,20 @@ body{font-family:var(--inter),system-ui,sans-serif}
 /* The Copy email ring takes over while it plays */
 .act::after{transition:opacity .3s}.card[data-copied] .act::after{opacity:0}
 @media(max-width:600px){.about .card{padding:24px}.branch{top:11px;width:153px;height:110px;image-rendering:auto}.work-row{font-size:13px}.work-row b{width:76px}}
+
+/* Phones: the About card is one fixed height. The name and the buttons stay put, only the middle scrolls. The same size is in components/site/roll.tsx */
+@media(max-width:600px) and (min-height:440px){
+ .tilt{max-height:none;overflow:visible;padding:0}
+ .about .card{display:flex;flex-direction:column;height:min(592px,calc(100dvh - 32px));overflow:hidden;padding:0}
+ .card .who{flex:none;padding:24px 24px 16px}
+ /* The window reaches into the empty space above and below the text, so lines have room to blur away */
+ .roll{margin:-16px 0 -12px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;outline-offset:-3px}.roll::-webkit-scrollbar{display:none}
+ .port{position:sticky;top:0;overflow:clip}
+ .inner{position:relative;padding:0 24px}
+ .line{display:block;white-space:nowrap}
+ .probe{position:absolute;visibility:hidden;padding:0!important}
+ .card .inner .exp{height:38px;padding-bottom:6px;margin:24px 0 0}
+ .card .acts{flex:none;margin:0;padding:12px 24px 24px}
+}
+/* The narrowest phones have no room for the role, which is under the name already */
+@media(max-width:350px){.work-row b+span{display:none}}
