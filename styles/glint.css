@@ -1,16 +1,18 @@
 /* One light for the whole About card: a single diagonal beam in the card's own space. Every piece shows the part of it
    that falls where that piece sits, so together they read as one surface.
    --at and --lit come from the angle the card is really at, --l and --t say where a piece sits, --roll how far it has scrolled, --cw is the card's width.
-   `glint` is a ring for anything with a border radius, `glint-line` a hairline, `glint-text` lettering */
-.glint,.glint-line,.glint-text{
-  --where:calc(var(--cw,440px)*(-1 - .42*var(--at,0)) - var(--l,0px) - (var(--t,0px) + var(--roll,0px))*.268) 0/calc(var(--cw,440px)*3) 100% no-repeat;
-  --lamp:rgb(255 255 255/calc(var(--lit,0)*.2));
-  --white:linear-gradient(105deg,#fff0 calc(50% - 170px),var(--lamp) 50%,#fff0 calc(50% + 170px)) var(--where)}
+   `sheen` is the light on the card itself, `glint` a ring for anything with a border radius, `glint-line` a hairline, `glint-text` lettering */
+.sheen,.glint,.glint-line,.glint-text{
+  --where:calc(var(--cw,440px)*(-1 - .42*var(--at,0)) - var(--l,0px) - (var(--t,0px) + var(--roll,0px))*.268) 0/calc(var(--cw,440px)*3) 100% no-repeat}
+.sheen{position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:calc(var(--lit,0)*.05);
+  background:linear-gradient(105deg,#fff0 calc(50% - 170px),#fff 50%,#fff0 calc(50% + 170px)) var(--where),linear-gradient(115deg,#d8d9db00,#c9cace99 55%,#bfc0c5b3)}
+/* Edges are a faint line that deepens where the light crosses it */
 .glint,.glint-line{position:relative}
-.glint::after,.glint-line::before{content:'';position:absolute;pointer-events:none;background:var(--white),linear-gradient(#ffffff1a 0 0)}
+.glint::after,.glint-line::before{content:'';position:absolute;pointer-events:none;
+  background:linear-gradient(105deg,#14151a00 calc(50% - 170px),rgb(20 21 26/calc(var(--lit,0)*.05)) 50%,#14151a00 calc(50% + 170px)) var(--where),linear-gradient(#0000001a 0 0)}
 .glint::after{inset:0;border-radius:inherit;padding:1px;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .glint-line::before{inset:0 0 auto;height:1px}
 /* The same colors and distances as BEAM in components/site/branch.tsx */
-.glint-text{--c:calc(var(--lit,0)*.35);color:transparent;
-  background:linear-gradient(105deg,rgb(255 176 122/0) calc(50% - 140px),rgb(255 176 122/var(--c)) calc(50% - 85px),rgb(235 100 160/var(--c)) calc(50% - 40px),rgb(180 40 230/var(--c)) 50%,rgb(154 160 255/var(--c)) calc(50% + 42px),rgb(126 196 255/var(--c)) calc(50% + 85px),rgb(126 196 255/0) calc(50% + 140px)) var(--where),var(--white),linear-gradient(#7C7E84 15%,#D2D4D8 85%);
+.glint-text{--c:calc(var(--lit,0)*.15);color:transparent;
+  background:linear-gradient(105deg,rgb(255 176 122/0) calc(50% - 140px),rgb(255 176 122/var(--c)) calc(50% - 85px),rgb(235 100 160/var(--c)) calc(50% - 40px),rgb(180 40 230/var(--c)) 50%,rgb(154 160 255/var(--c)) calc(50% + 42px),rgb(126 196 255/var(--c)) calc(50% + 85px),rgb(126 196 255/0) calc(50% + 140px)) var(--where),linear-gradient(#5A5B60 15%,#2C2D31 85%);
   -webkit-background-clip:text;background-clip:text}
