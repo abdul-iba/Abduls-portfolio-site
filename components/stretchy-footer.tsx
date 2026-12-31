@@ -70,6 +70,8 @@ export type StretchyFooterOptions = {
   columns?: number
   /** Gaussian blur on the aurora, in px. Default `16`. */
   blur?: number
+  /** Carry the floor color on below the floor, in px, where a browser toolbar floats over the page. Default `0`. */
+  under?: number
   /** White floor bloom opacity (0–1). Default `0`. */
   glow?: number
   /**
@@ -281,6 +283,7 @@ export function createStretchyFooter(
   const maxOf = () => numberOr(options.maxStretch, DEFAULT_MAX_STRETCH, 0, 4000)
   const blurOf = () => numberOr(options.blur, DEFAULT_BLUR, 0, 64)
   const glowOf = () => numberOr(options.glow, DEFAULT_GLOW, 0, 1)
+  const underOf = () => numberOr(options.under, 0, 0, 400)
   const stiffnessOf = () =>
     numberOr(options.stiffness, DEFAULT_STIFFNESS, 10, 4000)
   const dampingOf = () => numberOr(options.damping, DEFAULT_DAMPING, 0, 400)
@@ -312,6 +315,7 @@ export function createStretchyFooter(
     const parent = canvas.parentElement
     const blur = blurOf()
     const max = maxOf()
+    const under = underOf()
     // Room past the edges, so the blur doesn't fade the sides and floor.
     const pad = Math.ceil(blur * 2)
     // Blurred anyway, so half resolution is plenty and half the fill.
@@ -320,13 +324,13 @@ export function createStretchyFooter(
     size.pad = pad
     size.scale = scale
     canvas.width = Math.max(1, Math.ceil(size.w * scale))
-    canvas.height = Math.max(1, Math.ceil((max + pad) * scale))
+    canvas.height = Math.max(1, Math.ceil((max + under + pad) * scale))
     Object.assign(canvas.style, {
       position: "absolute",
       left: `${-pad}px`,
       bottom: `${-pad}px`,
       width: `${size.w}px`,
-      height: `${max + pad}px`,
+      height: `${max + under + pad}px`,
       filter: blur > 0 ? `blur(${blur}px)` : "",
       pointerEvents: "none",
     })
@@ -602,13 +606,14 @@ export function createStretchyFooter(
       const prevColors = options.colors
       const prevMax = maxOf()
       const prevBlur = blurOf()
+      const prevUnder = underOf()
       const prevFlip = Boolean(options.flip)
       options = { ...options, ...next }
       if (options.colors !== prevColors) rebuildStrip()
       if (countOf() !== columns.length || Boolean(options.flip) !== prevFlip) {
         rebuildColumns()
       }
-      if (maxOf() !== prevMax || blurOf() !== prevBlur) layout()
+      if (maxOf() !== prevMax || blurOf() !== prevBlur || underOf() !== prevUnder) layout()
       if (forced !== null) forced = Math.min(forced, maxOf())
       retarget()
     },
@@ -689,6 +694,7 @@ export function StretchyFooter({
   damping = DEFAULT_DAMPING,
   columns = DEFAULT_COLUMNS,
   blur = DEFAULT_BLUR,
+  under = 0,
   glow = DEFAULT_GLOW,
   flip = false,
   rotate = 0,
@@ -724,6 +730,7 @@ export function StretchyFooter({
         damping,
         columns,
         blur,
+        under,
         glow,
         flip,
         rotate,
@@ -746,6 +753,7 @@ export function StretchyFooter({
       damping,
       columns,
       blur,
+      under,
       glow,
       flip,
       rotate,
@@ -758,6 +766,7 @@ export function StretchyFooter({
     damping,
     columns,
     blur,
+    under,
     glow,
     flip,
     rotate,
@@ -768,7 +777,7 @@ export function StretchyFooter({
     <div
       aria-hidden
       className="pointer-events-none absolute inset-x-0 bottom-0 z-20 overflow-hidden"
-      style={{ height: maxStretch }}
+      style={{ height: maxStretch + under }}
     >
       <canvas ref={canvasRef} className="invisible absolute" />
     </div>
@@ -801,7 +810,7 @@ export function StretchyFooter({
           "pointer-events-none absolute inset-x-0 bottom-0",
           className
         )}
-        style={{ height: maxStretch }}
+        style={{ height: maxStretch + under, bottom: -under }}
       >
         {aurora}
       </div>

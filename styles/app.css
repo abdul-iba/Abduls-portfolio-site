@@ -16,7 +16,7 @@ dialog[open] .shell{animation:in .35s var(--out)}
 
 /* No container: full width, light, and gone before the text starts */
 .sky{position:relative;height:220px;margin-bottom:-48px;mask-image:linear-gradient(rgb(0 0 0 / 1.000) 58.0%,rgb(0 0 0 / 0.957) 63.0%,rgb(0 0 0 / 0.844) 68.0%,rgb(0 0 0 / 0.684) 73.0%,rgb(0 0 0 / 0.500) 78.0%,rgb(0 0 0 / 0.316) 83.0%,rgb(0 0 0 / 0.156) 88.0%,rgb(0 0 0 / 0.043) 93.0%,rgb(0 0 0 / 0.000) 98.0%)}
-.bleed{--h:0px;mask-image:linear-gradient(to top,rgb(0 0 0 / 1.000) calc(var(--h) * 0.500),rgb(0 0 0 / 0.957) calc(var(--h) * 0.570),rgb(0 0 0 / 0.844) calc(var(--h) * 0.640),rgb(0 0 0 / 0.684) calc(var(--h) * 0.710),rgb(0 0 0 / 0.500) calc(var(--h) * 0.780),rgb(0 0 0 / 0.316) calc(var(--h) * 0.850),rgb(0 0 0 / 0.156) calc(var(--h) * 0.920),rgb(0 0 0 / 0.043) calc(var(--h) * 0.990),rgb(0 0 0 / 0.000) calc(var(--h) * 1.060))}
+.bleed{--h:0px;mask-image:linear-gradient(to top,rgb(0 0 0 / 1.000) calc(var(--h) * 0.500 + 160px),rgb(0 0 0 / 0.957) calc(var(--h) * 0.570 + 160px),rgb(0 0 0 / 0.844) calc(var(--h) * 0.640 + 160px),rgb(0 0 0 / 0.684) calc(var(--h) * 0.710 + 160px),rgb(0 0 0 / 0.500) calc(var(--h) * 0.780 + 160px),rgb(0 0 0 / 0.316) calc(var(--h) * 0.850 + 160px),rgb(0 0 0 / 0.156) calc(var(--h) * 0.920 + 160px),rgb(0 0 0 / 0.043) calc(var(--h) * 0.990 + 160px),rgb(0 0 0 / 0.000) calc(var(--h) * 1.060 + 160px))}
 .acts{display:flex;gap:12px;margin-top:28px}.acts>*{flex:1}
 .act{display:flex;align-items:center;justify-content:center;width:100%;height:44px;border-radius:22px;background:#2a2b2e;color:#fff;font-size:14px;font-weight:500;text-align:center;transition:background .2s}.act:hover{background:#333539}
 /* Copied: the wave's own colors cross the button once, and stay on its edge for as long as it says Copied */

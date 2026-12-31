@@ -1,6 +1,11 @@
 body{font-family:var(--inter),system-ui,sans-serif}
 /* The visible height on phones, so Safari's toolbar doesn't cover the bottom */
 .stage,.view{height:100dvh}
+/* iPhone: Safari's toolbar floats over the page, so the footer's color carries on behind it. 160px is the footer's `under` */
+@supports(-webkit-touch-callout:none){body{overflow:hidden}.stage,.view{overflow:visible;clip-path:inset(0 0 -160px)}
+ /* The page stops under the clock, so what scrolls past clears to white before it gets there */
+ .edge.top:after{content:"";position:absolute;inset:0 0 auto;height:48px;opacity:var(--on,1);background:linear-gradient(#fff,rgb(255 255 255/.957) 12%,rgb(255 255 255/.844) 25%,rgb(255 255 255/.684) 37%,rgb(255 255 255/.5) 50%,rgb(255 255 255/.316) 62%,rgb(255 255 255/.156) 75%,rgb(255 255 255/.043) 88%,rgb(255 255 255/0))}
+}
 .fig{height:auto}
 .photo{object-fit:cover}
 .lost{padding:120px 0}.lost h1{color:#000;font-weight:500;padding-bottom:8px}.lost a{color:#000;font-weight:500;text-decoration:underline;text-underline-offset:3px}
@@ -62,7 +67,8 @@ body{font-family:var(--inter),system-ui,sans-serif}
  .inner{position:relative;padding:0 24px}
  .line{display:block;white-space:nowrap}
  .probe{position:absolute;visibility:hidden;padding:0!important}
- .card .inner .exp{height:38px;padding-bottom:6px;margin:24px 0 0}
+ /* The background can't be seen. Without one, Safari smears the button's bottom edge into a line while the row is blurred */
+ .card .inner .exp{height:38px;padding-bottom:6px;margin:24px 0 0;background:#1c1d1f03}
  .card .acts{flex:none;margin:0;padding:12px 24px 24px}
 }
 /* The narrowest phones have no room for the role, which is under the name already */
