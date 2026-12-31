@@ -81,7 +81,7 @@ export function Shell() {
   }
   const back = () => {
     flushSync(() => { setOpen(false); setClosing(true) })
-    closeCard(homeView.current!, studyView.current!, () => setClosing(false))
+    closeCard(homeView.current!, studyView.current!, () => flushSync(() => setClosing(false)))
   }
   // Opened straight from a link: home waits underneath
   const [waiting] = useState<CSSProperties | undefined>(studyAt(first) ? { opacity: 0 } : undefined)
@@ -136,10 +136,10 @@ export function Shell() {
             <Home />
           </div>
         </div>
-        <StretchyFooter className="bleed" maxStretch={220} blur={24} colors={COLUMNS} scrollRef={home} />
+        <StretchyFooter className="bleed" maxStretch={220} blur={24} under={160} colors={COLUMNS} scrollRef={home} />
       </div>
       <div className={'view over' + (open || closing ? '' : ' gone')} ref={studyView} inert={!open}><div className="scroller" ref={study} onScroll={read} onClick={go}><div data-stretchy-page>{(open || closing) && <Study key={page} study={studies[page]} names={sections.names} active={sections.active} />}</div></div>
-        <StretchyFooter className="bleed" maxStretch={220} blur={24} colors={COLUMNS} scrollRef={study} />
+        <StretchyFooter className="bleed" maxStretch={220} blur={24} under={160} colors={COLUMNS} scrollRef={study} />
       </div>
       <div className="chrome">
         <Edge side="top" on={s.top} /><Edge side="bottom" on={s.bottom} />

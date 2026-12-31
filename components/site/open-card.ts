@@ -31,9 +31,11 @@ export function closeCard(home: HTMLElement, study: HTMLElement, done: () => voi
   // Closed while still opening: hold everything where it is and fade from there
   live.forEach(a => a.pause())
   home.style.opacity = ''; home.querySelectorAll<HTMLElement>('.tile').forEach(t => (t.style.visibility = ''))
-  const end = () => { if (id != run) return; clear(); done() }
+  // The study is hidden before its fade is let go, or it would show again for a frame
+  const end = () => { if (id != run) return; done(); clear() }
   if (calm()) return end()
-  add(study, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' })
-  add(home, [{ opacity: dim, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 380, delay: 100, easing: OUT, fill: 'backwards' }).finished.then(end, () => {})
+  // One after the other: the card sits in a different place on each page, so together they show as two
+  add(study, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-out', fill: 'forwards' })
+  add(home, [{ opacity: dim, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 380, delay: 150, easing: OUT, fill: 'backwards' }).finished.then(end, () => {})
 }
 export function nextPage(study: HTMLElement) { ++run; clear(); study.querySelector('.scroller')!.scrollTop = 0; if (calm()) return; const { slot, rest } = parts(study); arrive([slot, ...rest], 0) }
