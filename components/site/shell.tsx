@@ -157,6 +157,7 @@ export function Shell() {
       <DistortionWave ref={aboutWave} className="shell" type="vertical" waveStyle={WAVE} live={false}>
         <div className="about"><div className="card" data-copied={copied > 0 || undefined}>
           <Branch card={tilt.ref} lean={lean} onTurn={turn} />
+          <i className="sheen" aria-hidden />
           <button className="x" aria-label="Close" onClick={() => dlg.current?.close()}><Icon d="M5 5l10 10M15 5l-3.5 3.5M8.5 11.5L5 15" /></button>
           <div className="who"><Photo /><div><b className="glint-text">{site.name}</b>Product Designer</div></div>
           <Roll text={ABOUT}>

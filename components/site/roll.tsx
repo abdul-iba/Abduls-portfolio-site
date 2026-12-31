@@ -39,13 +39,16 @@ function Lines({ text, phone, onSplit }: { text: string; phone: boolean; onSplit
 /* The scroller only measures the scroll. What you see is a still window whose content is moved by a transform,
    because the wave takes a picture of the card and a picture forgets how far something was scrolled */
 export function Roll({ text, children }: { text: string[]; children: ReactNode }) {
-  const phone = usePhone(), roll = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null), port = useRef<HTMLDivElement>(null), inner = useRef<HTMLDivElement>(null)
+  const phone = usePhone(), roll = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null), port = useRef<HTMLDivElement>(null), inner = useRef<HTMLDivElement>(null), thumb = useRef<HTMLElement>(null)
   const draw = useCallback(() => {
     const el = roll.current, box = inner.current; if (!el || !box || !el.clientHeight || !matchMedia(PHONE).matches) return
     const css = getComputedStyle(el), up = -parseFloat(css.marginTop), down = -parseFloat(css.marginBottom), h = el.clientHeight - up - down, full = box.offsetHeight
     track.current!.style.height = Math.max(full, h) + up + down + 'px'; port.current!.style.height = el.clientHeight + 'px'
     const max = Math.max(0, full - h), y = Math.max(0, Math.min(max, el.scrollTop)), calm = matchMedia('(prefers-reduced-motion:reduce)').matches
     box.style.transform = `translateY(${up - y}px)`; box.style.setProperty('--roll', up - y + 'px')
+    // The bar on the right shows there is more, and how far along you are. It's gone if everything fits
+    const share = Math.min(1, h / full), bar = thumb.current!; bar.parentElement!.hidden = !max
+    bar.style.height = share * 100 + '%'; bar.style.top = (max ? y / max : 0) * (1 - share) * 100 + '%'
     // At either end that edge switches off, so the first and last lines rest sharp
     const top = clamp(y / EDGE), bottom = clamp((max - y) / EDGE)
     box.querySelectorAll<HTMLElement>('.row').forEach(r => {
@@ -77,6 +80,6 @@ export function Roll({ text, children }: { text: string[]; children: ReactNode }
     <div ref={track}><div className="port" ref={port}><div className="inner" ref={inner} onFocus={focus}>
       {text.map(t => <Lines key={t} text={t} phone={phone} onSplit={draw} />)}
       {children}
-    </div></div></div>
+    </div><div className="scrollbar" aria-hidden><i ref={thumb} /></div></div></div>
   </div>
 }
