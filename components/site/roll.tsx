@@ -54,7 +54,8 @@ export function Roll({ text, children }: { text: string[]; children: ReactNode }
       const over = Math.max(smooth(clamp((12 - c) / (up - 2))), smooth(clamp((c - h + 21) / (down + 2))))
       const gone = Math.max((1 - smooth(clamp(c / EDGE))) * top, (1 - smooth(clamp((h - c) / EDGE))) * bottom, over)
       r.style.scale = calm || !gone ? '' : String(1 - (gone * SHRINK) / 100)
-      r.style.filter = calm || gone * BLUR < 0.05 ? '' : `blur(${(gone * BLUR).toFixed(2)}px)`
+      // The letters are drawn soft instead of using a blur filter. iPhones draw stray lines at the edges of filtered rows
+      const soft = !calm && gone * BLUR >= 0.05; r.classList.toggle('soft', soft); r.style.setProperty('--haze', soft ? (gone * BLUR * 2).toFixed(2) + 'px' : '')
       r.style.opacity = gone ? String(1 - gone) : ''
     })
   }, [])
@@ -67,7 +68,8 @@ export function Roll({ text, children }: { text: string[]; children: ReactNode }
     card.addEventListener('wheel', wheel, { passive: true })
     return () => {
       ro.disconnect(); card.removeEventListener('wheel', wheel)
-      for (const e of [track.current, port.current, box, ...box.querySelectorAll<HTMLElement>('.row')]) for (const p of ['height', 'transform', '--roll', 'scale', 'filter', 'opacity']) e?.style.removeProperty(p)
+      for (const e of [track.current, port.current, box, ...box.querySelectorAll<HTMLElement>('.row')]) for (const p of ['height', 'transform', '--roll', 'scale', '--haze', 'opacity']) e?.style.removeProperty(p)
+      box.querySelectorAll('.soft').forEach(r => r.classList.remove('soft'))
     }
   }, [phone])
   const focus = (e: FocusEvent) => { const r = (e.target as HTMLElement).closest<HTMLElement>('.row'); if (phone && r) roll.current!.scrollTo({ top: r.offsetTop + r.offsetHeight / 2 - roll.current!.clientHeight / 2 + 18 }) }
