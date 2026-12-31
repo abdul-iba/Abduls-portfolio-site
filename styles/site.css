@@ -3,8 +3,12 @@ body{font-family:var(--inter),system-ui,sans-serif}
 .stage,.view{height:100dvh}
 /* iPhone: Safari's toolbar floats over the page, so the footer's color carries on behind it. 160px is the footer's `under` */
 @supports(-webkit-touch-callout:none){body{overflow:hidden}.stage,.view{overflow:visible;clip-path:inset(0 0 -160px)}
- /* The page stops under the clock, so what scrolls past clears to white before it gets there */
- .edge.top:after{content:"";position:absolute;inset:0 0 auto;height:48px;opacity:var(--on,1);background:linear-gradient(#fff,rgb(255 255 255/.957) 12%,rgb(255 255 255/.844) 25%,rgb(255 255 255/.684) 37%,rgb(255 255 255/.5) 50%,rgb(255 255 255/.316) 62%,rgb(255 255 255/.156) 75%,rgb(255 255 255/.043) 88%,rgb(255 255 255/0))}
+ /* The page stops under the clock and above the toolbar, so what scrolls past clears to white before it gets there */
+ .edge:after,dialog:after{content:"";position:absolute;--clear:#fff,rgb(255 255 255/.957) 12%,rgb(255 255 255/.844) 25%,rgb(255 255 255/.684) 37%,rgb(255 255 255/.5) 50%,rgb(255 255 255/.316) 62%,rgb(255 255 255/.156) 75%,rgb(255 255 255/.043) 88%,rgb(255 255 255/0)}
+ .edge:after{inset:0;opacity:var(--on,1);background:linear-gradient(var(--clear)) top/100% 48px no-repeat}
+ .edge.bottom:after{background:linear-gradient(to top,var(--clear)) bottom/100% 48px no-repeat}
+ /* With the About card open, the same for the page behind it and the card's shadow, from the card down */
+ dialog:after{top:100%;left:calc(50% - 50vw);width:100vw;height:calc(50dvh - 50%);pointer-events:none;background:linear-gradient(to top,var(--clear))}
 }
 .fig{height:auto}
 .photo{object-fit:cover}
@@ -67,8 +71,8 @@ body{font-family:var(--inter),system-ui,sans-serif}
  .inner{position:relative;padding:0 24px}
  .line{display:block;white-space:nowrap}
  .probe{position:absolute;visibility:hidden;padding:0!important}
- /* The background can't be seen. Without one, Safari smears the button's bottom edge into a line while the row is blurred */
- .card .inner .exp{height:38px;padding-bottom:6px;margin:24px 0 0;background:#1c1d1f03}
+ .card .inner .exp{height:38px;padding-bottom:6px;margin:24px 0 0}
+ .row.soft{-webkit-text-fill-color:transparent;text-shadow:0 0 var(--haze) currentColor}
  .card .acts{flex:none;margin:0;padding:12px 24px 24px}
 }
 /* The narrowest phones have no room for the role, which is under the name already */
